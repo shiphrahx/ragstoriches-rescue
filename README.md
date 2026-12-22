@@ -58,4 +58,4 @@ The chat is made from each cat's details, so a new cat does not need its own dia
 ## If a change does not show up
 
 Browsers keep old copies of the style and script files. After changing one, raise the
-number in `?v=5` in every `.html` file, so that visitors get the new copy.
+number in `?v=4` in every `.html` file, so that visitors get the new copy.

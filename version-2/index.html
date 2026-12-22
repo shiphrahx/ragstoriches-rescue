@@ -34,8 +34,6 @@ main:focus { outline: 0; }
 .soft:hover { background: var(--leaf); }
 
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 14px var(--edge); }
-.brand { display: flex; align-items: center; gap: 16px; text-decoration: none; }
-.brand-name { font: 600 26px/1.1 Fredoka, 'Trebuchet MS', sans-serif; }
 header img { width: 92px; height: 92px; }
 nav { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.6vw, 34px); margin-left: auto; font-weight: 500; }
 nav a { padding: 12px 0; text-decoration: none; }
@@ -142,9 +140,9 @@ footer > div { margin: 0 calc(var(--edge) * -1); }
 </style>
 </head>
 <body>
-<script src="../switcher.js?v=2"></script>
+<script src="../switcher.js?v=3"></script>
 <header>
-  <a class="brand" href="#home"><img src="img/logo.png" alt=""><span class="brand-name">Rags to Riches<br>Cat Rescue</span></a>
+  <a href="#home"><img src="img/logo.png" alt="Rags to Riches Cat Rescue, home"></a>
   <nav aria-label="Main"><a href="#cats">Our cats</a><a href="#homes">Happy homes</a><a href="#about">About us</a></nav>
 </header>
 
@@ -152,7 +150,7 @@ footer > div { margin: 0 calc(var(--edge) * -1); }
   <section class="hero">
     <div class="hello">
       <h1>Come and meet our cats</h1>
-      <p><b>Rags to Riches Cat Rescue</b> is a group of volunteers. We rescue abandoned cats in London, Surrey and Berkshire, and find them forever homes.</p>
+      <p>We are volunteers who rescue abandoned cats in London, Surrey and Berkshire, and find them forever homes.</p>
       <a class="btn" href="#cats" id="all"></a>
     </div>
     <ul class="shelf five" id="shelf"></ul>

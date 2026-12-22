@@ -36,8 +36,6 @@ main:focus { outline: 0; }
 .link { font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 12px var(--edge); }
-.brand { display: flex; align-items: center; gap: 16px; text-decoration: none; }
-.brand-name { font: 700 27px/1.05 Urbanist, 'Trebuchet MS', sans-serif; }
 header img { width: 84px; height: 84px; }
 nav { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2.6vw, 36px); margin-left: auto; font-weight: 600; }
 nav a { padding: 12px 0; text-decoration: none; }
@@ -141,15 +139,15 @@ footer small { display: block; margin-top: 32px; font-size: 16px; }
 </style>
 </head>
 <body>
-<script src="../switcher.js?v=2"></script>
+<script src="../switcher.js?v=3"></script>
 <header>
-  <a class="brand" href="#home"><img src="img/logo.png" alt=""><span class="brand-name">Rags to Riches<br>Cat Rescue</span></a>
+  <a href="#home"><img src="img/logo.png" alt="Rags to Riches Cat Rescue, home"></a>
   <nav aria-label="Main"><a href="#cats">Meet the cats</a><a href="#homes">Happy homes</a><a href="#about">About us</a></nav>
 </header>
 
 <main id="page-home" tabindex="-1">
   <section class="berry hero">
-    <div><h1>A rough start deserves a happy ending</h1><p><b>Rags to Riches Cat Rescue</b> is a group of volunteers. We rescue abandoned cats in London, Surrey and Berkshire, and find them forever homes.</p><a class="btn" href="#cats" id="all"></a></div>
+    <div><h1>A rough start deserves a happy ending</h1><p>We are volunteers who rescue abandoned cats in London, Surrey and Berkshire, and find them forever homes.</p><a class="btn" href="#cats" id="all"></a></div>
     <div class="mix" id="mix"></div>
   </section>
   <section class="band">
