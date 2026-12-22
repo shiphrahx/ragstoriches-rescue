@@ -1,7 +1,7 @@
 // The small bar at the top of every prototype, for switching between them.
 // To add a prototype, add its number to VERSIONS.
 {
-  const VERSIONS = [1, 2, 3];
+  const VERSIONS = [1, 2, 3, 4];
   const root = new URL('.', document.currentScript.src);
   const bar = document.createElement('nav');
   bar.className = 'switcher';

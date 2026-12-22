@@ -7,15 +7,40 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="version-1/images/icon.png">
   <link rel="stylesheet" href="version-1/css/style.css?v=4">
+  <style>
+    .versions { max-width: 1080px; margin: 0 auto; padding: 48px 20px 72px; }
+    .versions .intro-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-bottom: 44px; }
+    .versions .intro-row img { width: 130px; height: 130px; }
+    .versions .intro-row p { margin: 10px 0 0; }
+    .versions ul { display: grid; gap: 44px; margin: 0; padding: 0; list-style: none; }
+    .versions li { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 40px; align-items: center; }
+    .versions li img { display: block; width: 100%; height: auto; border: 1px solid #d9d2c5; border-radius: 16px; }
+    .versions h2 { margin: 0; font: 800 30px/1.2 'Nunito Sans', Verdana, sans-serif; }
+    .versions li p { margin: 12px 0 20px; font-size: 20px; line-height: 1.5; }
+    @media (max-width: 720px) { .versions li { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body>
-<main class="about">
-  <img src="version-1/images/logo.png" alt="Rags to Riches Cat Rescue">
-  <div>
-    <h1>Website versions</h1>
-    <p>Prototypes of the new website. Pick one to try it.</p>
-    <p class="buttons"><a class="btn" href="version-1/index.html">Open version 1</a><a class="btn" href="version-2/index.html">Open version 2</a><a class="btn" href="version-3/index.html">Open version 3</a></p>
-  </div>
+<main class="versions">
+  <div class="intro-row"><img src="version-1/images/logo.png" alt="Rags to Riches Cat Rescue"><div><h1>Website versions</h1><p>Here is the idea behind each one, so you know what to look for.</p></div></div>
+  <ul>
+  <li>
+    <a href="version-1/index.html"><img src="previews/version-1.jpg" alt="" width="800" height="500"></a>
+    <div><h2>1. Gold and playful</h2><p><b>The idea:</b> Big, fun lettering and the gold from our logo, so the rescue feels cheerful and easy to remember.</p><a class="btn" href="version-1/index.html">Open version 1</a></div>
+  </li>
+  <li>
+    <a href="version-2/index.html"><img src="previews/version-2.jpg" alt="" width="800" height="500"></a>
+    <div><h2>2. Green and homely</h2><p><b>The idea:</b> Soft and calm, with whole photos lined up on a shelf like family pictures.</p><a class="btn" href="version-2/index.html">Open version 2</a></div>
+  </li>
+  <li>
+    <a href="version-3/index.html"><img src="previews/version-3.jpg" alt="" width="800" height="500"></a>
+    <div><h2>3. Berry and modern</h2><p><b>The idea:</b> Clean and modern, with each cat on its own block of colour so the photos stand out.</p><a class="btn" href="version-3/index.html">Open version 3</a></div>
+  </li>
+  <li>
+    <a href="version-4/index.html"><img src="previews/version-4.jpg" alt="" width="800" height="500"></a>
+    <div><h2>4. Blue and chatty</h2><p><b>The idea:</b> The cats do the talking: they say hello, answer your questions and send news from their new homes.</p><a class="btn" href="version-4/index.html">Open version 4</a></div>
+  </li>
+  </ul>
 </main>
 </body>
 </html>
