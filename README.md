@@ -4,6 +4,7 @@ Prototypes of the new website. Each version has its own folder.
 They are plain web pages, with no backend and nothing to install.
 
 - `index.html` lists the versions.
+- `switcher.js` is the small bar at the top of every version. Add new versions to it.
 - `version-1` is the first version. Open `version-1/index.html` to see it.
 - `version-2` is the second version. Open `version-2/index.html` to see it.
 - `version-3` is the third version. Open `version-3/index.html` to see it.
@@ -38,6 +39,7 @@ The cats' ages, places and stories are made up, and the photos repeat.
 ## Before a version becomes the real site
 
 - Replace the made-up details with real ones, checked by the rescue.
+- Remove the `switcher.js` line from each page.
 - Remove the prototype line from the bottom of each page.
 - Remove the `noindex` line from each page, so that Google can find the site.
 
