@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rags to Riches Cat Rescue</title>
+  <meta name="description" content="Volunteers who rescue abandoned cats in London, Surrey and Berkshire, and find them homes for good.">
+  <!-- Prototype: keeps made-up details out of Google. Remove when the site is real. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to the main part</a>
+<div class="top">
+  <header class="bar">
+    <a href="index.html"><img src="images/logo.png" alt="Rags to Riches Cat Rescue, home" width="104" height="104"></a>
+    <nav aria-label="Main">
+      <a href="waiting.html">Waiting for a home</a>
+      <a href="new-homes.html">New homes</a>
+      <a href="index.html#about">About us</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>We turn rags to riches, one cat at a time</h1>
+      <p class="lead">We are volunteers who rescue abandoned cats in London, Surrey and Berkshire, and find them homes for good.</p>
+      <div class="buttons">
+        <a class="btn" href="waiting.html">See cats waiting for a home</a>
+        <a class="btn light" href="#about">Who we are</a>
+      </div>
+      <img class="hero-cats" src="images/cats.png" alt="">
+    </div>
+    <div class="fan">
+      <img src="images/cats/molly.jpg" alt="Black and white cat">
+      <img src="images/cats/ginny.jpg" alt="Tabby and white cat">
+      <img src="images/cats/ron.jpg" alt="Ginger and white cat">
+    </div>
+  </section>
+</div>
+<main id="main">
+  <section class="what" aria-label="What we do">
+    <ul>
+      <li><h3>We rescue</h3><p>We take in cats who have been abandoned or are living rough.</p></li>
+      <li><h3>We care</h3><p>Our volunteers look after each cat until the right home comes along.</p></li>
+      <li><h3>We rehome</h3><p>We match each cat with someone who will love them.</p></li>
+    </ul>
+  </section>
+  <section class="section">
+    <div class="section-head">
+      <div><h2>Star cats</h2><p>A few of the cats waiting for a home right now.</p></div>
+      <a class="btn light" href="waiting.html">See all waiting cats</a>
+    </div>
+    <div id="stars"></div>
+    <template id="star-icon"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></template>
+  </section>
+  <section class="section latest">
+    <div class="section-head">
+      <h2>Latest to find a home</h2>
+      <a class="btn light" href="new-homes.html">See every rehomed cat</a>
+    </div>
+    <div id="latest"></div>
+  </section>
+  <section class="about" id="about">
+    <img src="images/logo.png" alt="">
+    <div>
+      <h2>A few volunteers and a lot of cats</h2>
+      <p>Rags to Riches is run completely by volunteers. We are not a registered charity. We do all of it ourselves, from the rescue to the new home.</p>
+      <p>Follow us to see the cats we rescue and how we found them. It is also where we ask for donations.</p>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <p>Share a cat, find a home</p>
+  <div class="buttons">
+    <a class="btn gold" href="https://www.facebook.com/profile.php?id=61594421117216">Facebook</a>
+    <span class="soon">Instagram, coming soon</span>
+  </div>
+  <small>This is a prototype. The cats’ details and stories are examples.</small>
+</footer>
+<noscript><p style="padding: 24px">Please turn on JavaScript to see the cats.</p></noscript>
+<script src="js/cats.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

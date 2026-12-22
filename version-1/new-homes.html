@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In their new homes | Rags to Riches Cat Rescue</title>
+  <meta name="description" content="Every cat Rags to Riches has rescued and rehomed.">
+  <!-- Prototype: keeps made-up details out of Google. Remove when the site is real. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="rehomed">
+<a class="skip" href="#main">Skip to the main part</a>
+<div class="top">
+  <header class="bar">
+    <a href="index.html"><img src="images/logo.png" alt="Rags to Riches Cat Rescue, home" width="104" height="104"></a>
+    <nav aria-label="Main">
+      <a href="waiting.html">Waiting for a home</a>
+      <a href="new-homes.html" aria-current="page">New homes</a>
+      <a href="index.html#about">About us</a>
+    </nav>
+  </header>
+  <section class="list-head">
+    <h1>In their new homes</h1>
+    <p class="lead">Every cat we have rescued and rehomed. Each one started out needing help.</p>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Show cats by year"></div>
+      <div class="find"><label for="find">Find a cat by name</label><input id="find" type="search" autocomplete="off"></div>
+    </div>
+  </section>
+</div>
+<main id="main">
+  <div class="list">
+    <p id="count" aria-live="polite"></p>
+    <div class="grid" id="cats"></div>
+    <button class="btn" id="more" type="button" hidden>Show more cats</button>
+  </div>
+</main>
+<footer class="foot">
+  <p>Share a cat, find a home</p>
+  <div class="buttons">
+    <a class="btn gold" href="https://www.facebook.com/profile.php?id=61594421117216">Facebook</a>
+    <span class="soon">Instagram, coming soon</span>
+  </div>
+  <small>This is a prototype. The cats’ details and stories are examples.</small>
+</footer>
+<noscript><p style="padding: 24px">Please turn on JavaScript to see the cats.</p></noscript>
+<script src="js/cats.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

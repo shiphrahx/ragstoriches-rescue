@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat story | Rags to Riches Cat Rescue</title>
+  <meta name="description" content="The story of one of our rescue cats.">
+  <!-- Prototype: keeps made-up details out of Google. Remove when the site is real. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cat">
+<a class="skip" href="#main">Skip to the main part</a>
+<div class="top">
+  <header class="bar">
+    <a href="index.html"><img src="images/logo.png" alt="Rags to Riches Cat Rescue, home" width="104" height="104"></a>
+    <nav aria-label="Main">
+      <a href="waiting.html">Waiting for a home</a>
+      <a href="new-homes.html">New homes</a>
+      <a href="index.html#about">About us</a>
+    </nav>
+  </header>
+  <section class="list-head" id="missing" hidden>
+    <h1>We can’t find that cat</h1>
+    <p class="lead">The link may be old. Have a look at the cats waiting for a home instead.</p>
+    <div><a class="btn" href="waiting.html">See cats waiting for a home</a></div>
+  </section>
+  <section class="cat-head cat-only" hidden>
+    <a class="back" id="back" href="waiting.html">Back to all waiting cats</a>
+    <div class="profile">
+      <div class="portrait" id="portrait"></div>
+      <div class="profile-text">
+        <h1 id="name"></h1>
+        <dl class="facts" id="facts"></dl>
+        <div id="next-step"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<main id="main">
+  <div class="story cat-only" hidden>
+    <div class="tale" id="tale"></div>
+    <aside class="know" id="know">
+      <h2>Good to know</h2>
+      <ul id="good"></ul>
+    </aside>
+  </div>
+  <section class="section others cat-only" hidden>
+    <h2>Waiting for a home</h2>
+    <div class="grid" id="others"></div>
+  </section>
+</main>
+<footer class="foot">
+  <p>Share a cat, find a home</p>
+  <div class="buttons">
+    <a class="btn gold" href="https://www.facebook.com/profile.php?id=61594421117216">Facebook</a>
+    <span class="soon">Instagram, coming soon</span>
+  </div>
+  <small>This is a prototype. The cats’ details and stories are examples.</small>
+</footer>
+<noscript><p style="padding: 24px">Please turn on JavaScript to see the cats.</p></noscript>
+<script src="js/cats.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
