@@ -47,21 +47,13 @@ nav a:hover, nav a[aria-current] { text-decoration: underline 3px var(--gold); t
 .says { position: relative; display: block; width: fit-content; max-width: 100%; padding: 14px 20px; border-radius: 22px; background: #fff; font-weight: 500; line-height: 1.35; }
 .says::after { content: ''; position: absolute; left: 34px; top: calc(100% - 1px); width: 24px; height: 16px; background: inherit; clip-path: polygon(0 0, 100% 0, 15% 100%); }
 
-/* The row of cats at the top of the homepage: slides sideways */
-.hello { padding-top: clamp(36px, 5vw, 64px); background: var(--sky); }
+/* Top of the homepage */
+.hello { padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 64px); background: var(--sky); }
+.hello .lines { gap: 34px; margin-top: 38px; padding: 0 var(--edge); }
+.hello .line .says { background: #fff; }
 .intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px 60px; align-items: end; padding: 0 var(--edge); }
 .intro p { max-width: 42ch; margin-bottom: 20px; font-size: 20px; line-height: 1.45; }
-.row { display: flex; align-items: end; gap: 26px; margin-top: 34px; padding: 6px var(--edge) 34px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--edge); scrollbar-width: none; }
-.row::-webkit-scrollbar { display: none; }
-.row a { flex: none; width: calc(var(--h, 350px) * var(--r)); scroll-snap-align: start; text-decoration: none; }
-.row .says { min-width: 210px; margin-bottom: 20px; }
-.row img { width: 100%; border-radius: 24px; }
-.row .name { display: block; margin-top: 12px; font-size: 29px; }
-.row a:hover .name, .lines a:hover .name { text-decoration: underline 3px; text-underline-offset: 5px; }
-.slide { display: flex; gap: 10px; padding: 0 var(--edge) 34px; }
-.slide button { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 16px; background: #fff; }
-.slide button:hover { background: var(--gold); }
-.slide svg { width: 24px; height: 24px; }
+.lines a:hover .name { text-decoration: underline 3px; text-underline-offset: 5px; }
 
 .band { padding: clamp(60px, 7.5vw, 110px) var(--edge); }
 .pale { background: var(--pale); }
@@ -138,13 +130,11 @@ footer small { display: block; margin-top: 30px; font-size: 16px; }
   .chat > img { justify-self: start; max-height: 460px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .who img { max-width: 210px; }
-  .row { --h: 300px; }
 }
 @media (max-width: 600px) {
   header img { width: 72px; height: 72px; }
   nav { width: 100%; margin: 0; justify-content: space-between; }
   .intro p { font-size: 18px; }
-  .row { gap: 18px; margin-top: 26px; }
   .lines { gap: 38px; }
   .line { gap: 14px; }
   .line .says { padding: 11px 14px; border-radius: 16px; font-size: 16px; margin-bottom: 16px; }
@@ -159,7 +149,6 @@ footer small { display: block; margin-top: 30px; font-size: 16px; }
 }
 @media (max-width: 370px) { nav { gap: 0 10px; font-size: 16px; } }
 @media (prefers-reduced-motion: no-preference) {
-  .row { scroll-behavior: smooth; }
   .dots i { animation: dot .9s infinite; }
   .dots i:nth-child(2) { animation-delay: .15s; }
   .dots i:nth-child(3) { animation-delay: .3s; }
@@ -177,8 +166,7 @@ footer small { display: block; margin-top: 30px; font-size: 16px; }
 <main id="page-home" tabindex="-1">
   <section class="hello">
     <div class="intro"><h1>Hello!<br>We’re looking<br>for a home</h1><div><p><b>Rags to Riches Cat Rescue</b> is a group of volunteers. We rescue abandoned cats in London, Surrey and Berkshire, and find them forever homes.</p><a class="btn" href="#cats" id="all"></a></div></div>
-    <div class="row" id="row"></div>
-    <div class="slide"><button type="button" id="prev" aria-label="Previous cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="More cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="lines" id="row"></div>
   </section>
   <section class="band pale">
     <div class="head"><h2>Chat with our star cats</h2><div class="pick" id="pick" role="group" aria-label="Pick a star cat"></div></div>
@@ -264,12 +252,18 @@ footer small { display: block; margin-top: 30px; font-size: 16px; }
   }
   // Two cats in each row on a phone, three on a bigger screen. One left over joins the row before it.
   const small = matchMedia('(max-width: 700px)');
-  function drawLines() {
-    const per = small.matches ? 2 : 3;
+  const wide = matchMedia('(min-width: 1000px)');
+  function lines(cats, per, extra) {
     const rows = [];
-    for (let i = 0; i < WAITING_CATS.length; i += per) rows.push(WAITING_CATS.slice(i, i + per));
+    for (let i = 0; i < cats.length; i += per) rows.push(cats.slice(i, i + per));
     if (rows.length > 1 && rows.at(-1).length === 1) rows.at(-2).push(...rows.pop());
-    $('lines').innerHTML = rows.map((r) => `<div class="line">${r.map((c) => intro(c, `<small>${c.sex}, ${c.age}</small>`)).join('')}</div>`).join('');
+    return rows.map((r) => `<div class="line">${r.map((c) => intro(c, extra && extra(c))).join('')}</div>`).join('');
+  }
+  function drawLines() {
+    $('lines').innerHTML = lines(WAITING_CATS, small.matches ? 2 : 3, (c) => `<small>${c.sex}, ${c.age}</small>`);
+    // The top of the homepage shows as many cats as fit, so no photo is ever cut off.
+    const top = ROW.map(waiting);
+    $('row').innerHTML = small.matches ? lines(top.slice(0, 4), 2) : lines(top.slice(0, wide.matches ? 5 : 3), 5);
   }
   function drawNotes() {
     $('notes').innerHTML = REHOMED_CATS.slice(0, limit).map(note).join('');
@@ -303,14 +297,12 @@ footer small { display: block; margin-top: 30px; font-size: 16px; }
   }
 
   $('all').textContent = `Meet all ${WAITING_CATS.length} of us`;
-  $('row').innerHTML = ROW.map(waiting).map((c) => intro(c)).join('');
-  $('prev').addEventListener('click', () => $('row').scrollBy({ left: -$('row').clientWidth * 0.7 }));
-  $('next').addEventListener('click', () => $('row').scrollBy({ left: $('row').clientWidth * 0.7 }));
   $('pick').innerHTML = STARS.map(waiting).map((c) => `<button type="button" value="${c.id}">${c.name}</button>`).join('');
   $('pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) drawStar(waiting(b.value)); });
   drawStar(waiting(STARS[0]));
   drawLines();
   small.addEventListener('change', drawLines);
+  wide.addEventListener('change', drawLines);
   $('latest').innerHTML = REHOMED_CATS.slice(0, 2).map(note).join('');
   drawNotes();
   $('more').addEventListener('click', () => { const i = limit; limit += PAGE; drawNotes(); $('notes').children[i].focus({ preventScroll: true }); });
