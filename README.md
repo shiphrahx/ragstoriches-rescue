@@ -6,6 +6,7 @@ They are plain web pages, with no backend and nothing to install.
 - `index.html` lists the versions.
 - `version-1` is the first version. Open `version-1/index.html` to see it.
 - `version-2` is the second version. Open `version-2/index.html` to see it.
+- `version-3` is the third version. Open `version-3/index.html` to see it.
 
 The cats' ages, places and stories are made up, and the photos repeat.
 
@@ -25,6 +26,14 @@ The cats' ages, places and stories are made up, and the photos repeat.
 | The cats | `version-2/cats.js` |
 | Cat photos | `version-2/img` |
 | Words, colours and layout | `version-2/index.html` |
+
+## Changing version 3
+
+| To change | Open |
+| --- | --- |
+| The cats | `version-3/cats.js` |
+| Cat photos | `version-3/img` |
+| Words, colours and layout | `version-3/index.html` |
 
 ## Before a version becomes the real site
 
