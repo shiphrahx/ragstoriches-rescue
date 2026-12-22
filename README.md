@@ -6,7 +6,7 @@ They are plain web pages, with no backend and nothing to install.
 - `index.html` lists the versions.
 - `version-1` is the first version. Open `version-1/index.html` to see it.
 
-The cats' ages, places, people and stories are made up, and the photos repeat.
+The cats' ages, places and stories are made up, and the photos repeat.
 
 ## Changing version 1
 

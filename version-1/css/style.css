@@ -9,7 +9,8 @@
   --field: #d9b26f;
   --tint: #f5ecdc;
   --white: #ffffff;
-  --side: clamp(16px, 5vw, 64px);
+  /* Space at the sides. On wide screens the content stays 1280px wide. */
+  --side: max(clamp(16px, 5vw, 64px), calc((100% - 1280px) / 2));
   --display: 'Bagel Fat One', 'Arial Black', sans-serif;
 }
 
@@ -68,16 +69,15 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; }
 .section-head p { margin-top: 10px; font-size: 18px; }
 
-#stars { display: flex; flex-direction: column; gap: 32px; }
-.star { display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: var(--field); }
+/* Upright cards, because most cat photos are taken upright. */
+#stars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px; }
+.star { display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: var(--field); }
 .star:nth-child(3n + 2) { background: var(--tint); }
 .star:nth-child(3n) { background: var(--ink); color: var(--white); }
-.star:nth-child(even) { flex-direction: row-reverse; }
-.star-photo { flex: 1 1 300px; min-width: 0; }
-.star-photo img { width: 100%; height: 380px; object-fit: cover; }
-.star-text { flex: 1.1 1 300px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: clamp(24px, 5%, 56px); }
-.star h3 { display: flex; align-items: center; gap: 12px; font-size: 52px; line-height: 1; }
-.star .btn { margin-top: 8px; }
+.star-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.star-text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 28px 28px; }
+.star h3 { display: flex; align-items: center; gap: 12px; font-size: 44px; line-height: 1; }
+.star .btn { margin-top: auto; }
 
 .latest { background: var(--gold); }
 #latest { display: grid; grid-template-columns: repeat(auto-fit, minmax(146px, 1fr)); gap: 24px 20px; }

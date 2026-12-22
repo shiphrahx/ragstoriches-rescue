@@ -13,9 +13,9 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-function photo(cat, focus = cat.focus) {
+function photo(cat) {
   const img = el('img', { src: cat.photo, alt: `${cat.name}, ${cat.coat.toLowerCase()} cat` });
-  img.style.objectPosition = focus;
+  img.style.objectPosition = cat.focus;
   return img;
 }
 
@@ -28,7 +28,7 @@ function card(cat, line) {
 function showHome() {
   $('#stars').append(...WAITING_CATS.filter((cat) => cat.star).map((cat, i) => {
     const icon = $('#star-icon').content.cloneNode(true);
-    const picture = el('a', { class: 'star-photo', href: storyLink(cat), tabindex: '-1', 'aria-hidden': 'true' }, photo(cat, cat.starFocus || cat.focus));
+    const picture = el('a', { class: 'star-photo', href: storyLink(cat), tabindex: '-1', 'aria-hidden': 'true' }, photo(cat));
     return el('article', { class: 'star' }, picture, el('div', { class: 'star-text' },
       el('h3', {}, cat.name, icon),
       el('p', {}, el('strong', {}, `${cat.coat}, ${cat.age}. Found in ${cat.area}.`)),
@@ -88,7 +88,7 @@ function showCat() {
   $('#name').textContent = name;
 
   const facts = {
-    Coat: cat.coat, Age: cat.age, Sex: cat.sex, 'Found in': cat.area, 'Found by': cat.by, [rehomed ? 'Rescued in' : 'With us since']: cat.since,
+    Coat: cat.coat, Age: cat.age, Sex: cat.sex, 'Found in': cat.area, [rehomed ? 'Rescued in' : 'With us since']: cat.since,
   };
   $('#facts').append(...Object.entries(facts).map(([label, value]) => el('div', {}, el('dt', {}, label), el('dd', {}, value))));
   $('#next-step').append(rehomed
