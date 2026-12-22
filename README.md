@@ -22,3 +22,8 @@ The cats' ages, places and stories are made up, and the photos repeat.
 - Replace the made-up details with real ones, checked by the rescue.
 - Remove the prototype line from the bottom of each page.
 - Remove the `noindex` line from each page, so that Google can find the site.
+
+## If a change does not show up
+
+Browsers keep old copies of the style and script files. After changing one, raise the
+number in `?v=3` in every `.html` file, so that visitors get the new copy.
